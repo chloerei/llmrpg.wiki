@@ -28,11 +28,17 @@ services:
       - ./storage:/rails/storage
     environment:
       DATABASE_URL: postgres://postgres:postgres@postgres:5432
-      # If you are deploy without domain, disable SSL
-      # FORCE_SSL: "false"
+      # If deploy in desktop, disable SSL
+      FORCE_SSL: "false"
+      # If deploy in server, enable SSL
+      # TLS_DOMAIN: myllmrpg.com
     env_file: .env
     ports:
+      # If deploy in desktop
       - "8080:80"
+      # If deploy in server
+      # - "80:80"
+      # - "443:443"
 
   postgres:
     image: postgres:17
