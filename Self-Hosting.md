@@ -1,16 +1,8 @@
-## Script install
-
-TODO
-
-## Manual install
+## Deploy on Desktop
 
 ### Install Docker
 
-Docker Desktop: https://docs.docker.com/desktop/
-
-or
-
-Docker Engine: https://docs.docker.com/engine/install/
+Insta Docker Desktop: https://docs.docker.com/desktop/
 
 ### Create compose.yml
 
@@ -28,17 +20,11 @@ services:
       - ./storage:/rails/storage
     environment:
       DATABASE_URL: postgres://postgres:postgres@postgres:5432
-      # If deploy in desktop, disable SSL
+      REDIS_URL: redis://redis:6379
       FORCE_SSL: "false"
-      # If deploy in server, enable SSL
-      # TLS_DOMAIN: myllmrpg.com
     env_file: .env
     ports:
-      # If deploy in desktop
       - "8080:80"
-      # If deploy in server
-      # - "80:80"
-      # - "443:443"
 
   postgres:
     image: postgres:17
@@ -47,6 +33,9 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
+
+  redis:
+    image: redis:8
 ```
 
 ### Setting env
